@@ -3,7 +3,7 @@ const IMG = 'assets/img/', TXT = 'assets/txt/', ZIP = 'assets/projects/', CV = '
 
 /* Titles and tags of your 10 projects */
 const PROJECTS = [
-    ['Forbidden Island — Board Game', ['Java', 'Swing', 'MVC']],
+    ['Forbidden Island, Board Game', ['Java', 'Swing', 'MVC']],
     ['Ant Colony Simulation', ['C++', 'SFML', 'Simulation']],
     ['Descent into the Pyramid 3D', ['Java', 'Processing', 'GLSL']],
     ['Huffman Data Compression', ['OCaml', 'Algorithms']],
@@ -12,7 +12,7 @@ const PROJECTS = [
     ['NutriCoach Desktop App', ['Java', 'Swing', 'Architecture']],
     ['IPv4 Network Router', ['Ada', 'Networking', 'Data Structures']],
     ['Dijkstra Pathfinding Visualizer', ['C', 'SDL2', 'Multithreading']],
-    ['Site Studio — Modular Web Builder', ['Node.js', 'Express', 'JavaScript']]
+    ['Site Studio, Modular Web Builder', ['Node.js', 'Express', 'JavaScript']]
 ];
 
 /* Home cards: icon + title here, text loaded from assets/txt/carte_<page>.txt */
@@ -81,7 +81,7 @@ const pages = {
             ${img('photo_accueil.png', 'Portrait of Justin Roux', 'photo')}
             <div>
                 <h1 class="grad" style="color: white !important; -webkit-text-fill-color: white !important;">JUSTIN ROUX</h1>
-                <p class="role">Second-year Digital Sciences Engineering Student — Embedded Systems</p>
+                <p class="role">Second-year Digital Sciences Engineering Student, Embedded Systems</p>
                 ${txt('description_accueil.txt')}
             </div>
         </section>
@@ -90,9 +90,9 @@ const pages = {
     careers: () => {
         const bars = [['C / C++', 'Advanced', 85], ['Python', 'Advanced', 82], ['Java', 'Proficient', 78], ['OCaml', 'Proficient', 72], ['Web (HTML/CSS/JS)', 'Proficient', 75]];
         const edu = [
-            ['Engineering Degree in Digital Sciences', '2025 – In Progress', 'ENSEEIHT — Toulouse', 'Computer science, software architecture, networks…', 'logo_enseeiht.jpg'],
+            ['Engineering Degree in Digital Sciences', '2025 – In Progress', 'ENSEEIHT, Toulouse', 'Computer science, software architecture, networks…', 'logo_enseeiht.jpg'],
             ['Double Degree in Mathematics & Computer Science', '2025', 'Université Paris-Saclay', '', 'logo_paris_saclay.jpg'],
-            ['French Baccalaureate — Highest Honors (Euro-German)', '2023', 'Lycée Jean Perrin — Lyon', 'German Section, Mathematics, Physics-Chemistry, Advanced Mathematics option', 'logo_lycee.jpg']
+            ['French Baccalaureate, Highest Honors (Euro-German)', '2023', 'Lycée Jean Perrin, Lyon', 'German Section, Mathematics, Physics-Chemistry, Advanced Mathematics option', 'logo_lycee.jpg']
         ];
         return `
             <section class="glass hero">
@@ -180,7 +180,7 @@ function route() {
         app.innerHTML = `<div class="page">${pages[id]()}</div>`;
         window.scrollTo(0, 0);
         document.querySelectorAll('.links a').forEach(a => a.classList.toggle('active', a.dataset.p === id));
-        document.title = (id === 'home' ? 'Justin Roux' : id.replace('-', ' ').replace(/\b\w/g, c => c.toUpperCase()) + ' — Justin Roux') + ' | ePortfolio';
+        document.title = (id === 'home' ? 'Justin Roux' : id.replace('-', ' ').replace(/\b\w/g, c => c.toUpperCase()) + ' . Justin Roux') + ' | ePortfolio';
         loadTexts(app);
         if (id === 'projects') cfInit();
         setTimeout(() => app.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%'), 150);
